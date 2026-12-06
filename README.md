@@ -185,7 +185,7 @@ The 46 service and controller tests from Application 02 pass unchanged here, bec
 |---|---|---|
 | Microsoft.EntityFrameworkCore.SqlServer / Tools | 9.0.* | EF Core 10+ requires .NET 10 |
 | Microsoft.AspNetCore.Authentication.JwtBearer | 9.0.* | Must match the ASP.NET Core version |
-| Swashbuckle.AspNetCore | 9.0.6 | Last major version targeting net8.0/net9.0 |
+| Swashbuckle.AspNetCore | 9.0.6 | Last major version targeting net8.0/net9.0 ||
 
 ## Security notes
 
