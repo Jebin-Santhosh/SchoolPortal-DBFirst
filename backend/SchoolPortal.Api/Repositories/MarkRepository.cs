@@ -17,7 +17,7 @@ public class MarkRepository : IMarkRepository
 
     public int Add(MarkRequest r)
     {
-        var m = new Mark { StudentId = r.StudentId, SubjectId = r.SubjectId, Score = r.Score, EnteredBy = r.EnteredBy };
+        var m = new Mark { StudentId = r.StudentId, SubjectId = r.SubjectId, Score = r.Score, Remarks = Clean(r.Remarks), EnteredBy = r.EnteredBy };
         _db.Marks.Add(m);
         _db.SaveChanges();
         return m.MarkId;
@@ -32,11 +32,13 @@ public class MarkRepository : IMarkRepository
         m.Score = r.Score;
         m.EnteredBy = r.EnteredBy;
         m.UpdatedAt = DateTime.UtcNow;
+        m.Remarks = Clean(r.Remarks);
         _db.SaveChanges();
         return true;
     }
 
     public bool Delete(int id) => _db.Marks.Where(m => m.MarkId == id).ExecuteDelete() > 0;
+    private static string? Clean(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
 
     private IQueryable<MarkDto> Query() => _db.Marks.Select(m => new MarkDto
     {
@@ -47,6 +49,7 @@ public class MarkRepository : IMarkRepository
         SubjectName = m.Subject.SubjectName,
         Score = m.Score,
         EnteredBy = m.EnteredBy,
+        Remarks = m.Remarks,
         UpdatedAt = DateTime.SpecifyKind(m.UpdatedAt, DateTimeKind.Utc)
     });
 }

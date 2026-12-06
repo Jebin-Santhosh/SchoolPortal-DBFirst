@@ -33,5 +33,6 @@ public class MarkService : IMarkService
         if (m == null) throw new ArgumentException("Request body is required");
         if (m.StudentId <= 0 || m.SubjectId <= 0 || m.EnteredBy <= 0) throw new ArgumentException("StudentId, SubjectId and EnteredBy must be positive");
         if (m.Score < 0 || m.Score > 100) throw new ArgumentException("Score must be between 0 and 100");
+        if (m.Remarks?.Length > 200) throw new ArgumentException("Remarks must be at most 200 characters");
     }
 }

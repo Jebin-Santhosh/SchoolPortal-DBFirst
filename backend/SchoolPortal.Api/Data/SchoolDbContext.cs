@@ -32,6 +32,7 @@ public partial class SchoolDbContext : DbContext
 
             entity.HasIndex(e => new { e.StudentId, e.SubjectId }, "UQ_Marks_StudentSubject").IsUnique();
 
+            entity.Property(e => e.Remarks).HasMaxLength(200);
             entity.Property(e => e.UpdatedAt).HasDefaultValueSql("(sysutcdatetime())");
 
             entity.HasOne(d => d.EnteredByNavigation).WithMany(p => p.MarkEnteredByNavigations)

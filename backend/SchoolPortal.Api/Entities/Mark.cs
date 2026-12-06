@@ -17,6 +17,8 @@ public partial class Mark
 
     public DateTime UpdatedAt { get; set; }
 
+    public string? Remarks { get; set; }
+
     public virtual User EnteredByNavigation { get; set; } = null!;
 
     public virtual User Student { get; set; } = null!;
